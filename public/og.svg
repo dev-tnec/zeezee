@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="ZeeZee - All-in-One Omnichannel Marketing &amp; Automation Platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a1d"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- mark -->
+  <rect x="80" y="80" width="84" height="84" rx="20" fill="#16a34a"/>
+  <path d="M152 94 96 122l24 10 4 20 12-16 16 12z" fill="#fff"/>
+  <text x="184" y="140" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="52" font-weight="800" fill="#ffffff">ZeeZee</text>
+
+  <text x="80" y="300" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="72" font-weight="800" fill="#ffffff">Campaigns, AI chatbots,</text>
+  <text x="80" y="384" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="72" font-weight="800" fill="#86efac">one omnichannel inbox.</text>
+
+  <text x="80" y="466" font-family="Inter, sans-serif" font-size="28" font-weight="400" fill="#cbd5e1">WhatsApp · Instagram · Telegram · Messenger</text>
+
+  <rect x="80" y="500" width="290" height="6" rx="3" fill="#86efac"/>
+  <text x="80" y="552" font-family="JetBrains Mono, monospace" font-size="22" font-weight="500" fill="#86efac" letter-spacing="2">zeezee-polar.onrender.com</text>
+</svg>

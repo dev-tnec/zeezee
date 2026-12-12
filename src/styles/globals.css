@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --primary: 142 71% 35%; /* green-700 - brand */
+  --primary-foreground: 0 0% 100%;
+  --border: 214 32% 91%; /* slate-200 */
+  --input: 214 32% 91%;
+  --ring: 142 71% 35%;
+  --radius: 0.5rem;
+}
+
+body {
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* ============ Landing page styles ============ */
+
+/* Animated gradient CTA (ZeeZee green). Five radial-gradient blobs drift across
+   wide paths AND pulse in size, via CSS @property (GPU-friendly custom-property
+   interpolation - no JS, no canvas). Respects prefers-reduced-motion. */
+@property --ZeeZee-x1 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --ZeeZee-y1 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --ZeeZee-x2 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --ZeeZee-y2 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --ZeeZee-x3 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+@property --ZeeZee-y3 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --ZeeZee-x4 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --ZeeZee-y4 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+@property --ZeeZee-x5 { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --ZeeZee-y5 { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --ZeeZee-s1 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --ZeeZee-s2 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --ZeeZee-s3 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --ZeeZee-s4 { syntax: '<percentage>'; inherits: false; initial-value: 55%; }
+@property --ZeeZee-s5 { syntax: '<percentage>'; inherits: false; initial-value: 65%; }
+
+.ZeeZee-animated-gradient {
+  background-color: #14532d;
+  background-image:
+    radial-gradient(circle at var(--ZeeZee-x1) var(--ZeeZee-y1), #166534 0px, transparent var(--ZeeZee-s1)),
+    radial-gradient(circle at var(--ZeeZee-x2) var(--ZeeZee-y2), #15803d 0px, transparent var(--ZeeZee-s2)),
+    radial-gradient(circle at var(--ZeeZee-x3) var(--ZeeZee-y3), #065f46 0px, transparent var(--ZeeZee-s3)),
+    radial-gradient(circle at var(--ZeeZee-x4) var(--ZeeZee-y4), #047857 0px, transparent var(--ZeeZee-s4)),
+    radial-gradient(circle at var(--ZeeZee-x5) var(--ZeeZee-y5), #15803d 0px, transparent var(--ZeeZee-s5));
+  animation:
+    ZeeZee-blob1 5s ease-in-out infinite,
+    ZeeZee-blob2 6s ease-in-out infinite,
+    ZeeZee-blob3 5.5s ease-in-out infinite,
+    ZeeZee-blob4 6.5s ease-in-out infinite,
+    ZeeZee-blob5 4s ease-in-out infinite,
+    ZeeZee-size1 3.5s ease-in-out infinite,
+    ZeeZee-size2 4.2s ease-in-out infinite,
+    ZeeZee-size3 3.8s ease-in-out infinite,
+    ZeeZee-size4 4.6s ease-in-out infinite,
+    ZeeZee-size5 3s ease-in-out infinite;
+}
+
+@keyframes ZeeZee-blob1 {
+  0%,100% { --ZeeZee-x1: 5%;  --ZeeZee-y1: 5%;  }
+  25%     { --ZeeZee-x1: 45%; --ZeeZee-y1: 20%; }
+  50%     { --ZeeZee-x1: 30%; --ZeeZee-y1: 55%; }
+  75%     { --ZeeZee-x1: 0%;  --ZeeZee-y1: 30%; }
+}
+@keyframes ZeeZee-blob2 {
+  0%,100% { --ZeeZee-x2: 95%; --ZeeZee-y2: 5%;  }
+  33%     { --ZeeZee-x2: 55%; --ZeeZee-y2: 35%; }
+  66%     { --ZeeZee-x2: 80%; --ZeeZee-y2: 65%; }
+}
+@keyframes ZeeZee-blob3 {
+  0%,100% { --ZeeZee-x3: 5%;  --ZeeZee-y3: 95%; }
+  40%     { --ZeeZee-x3: 45%; --ZeeZee-y3: 65%; }
+  70%     { --ZeeZee-x3: 25%; --ZeeZee-y3: 100%; }
+}
+@keyframes ZeeZee-blob4 {
+  0%,100% { --ZeeZee-x4: 95%; --ZeeZee-y4: 95%; }
+  30%     { --ZeeZee-x4: 60%; --ZeeZee-y4: 70%; }
+  60%     { --ZeeZee-x4: 100%; --ZeeZee-y4: 50%; }
+}
+@keyframes ZeeZee-blob5 {
+  0%,100% { --ZeeZee-x5: 50%; --ZeeZee-y5: 50%; }
+  25%     { --ZeeZee-x5: 70%; --ZeeZee-y5: 30%; }
+  50%     { --ZeeZee-x5: 40%; --ZeeZee-y5: 70%; }
+  75%     { --ZeeZee-x5: 30%; --ZeeZee-y5: 40%; }
+}
+
+@keyframes ZeeZee-size1 { 0%,100% { --ZeeZee-s1: 45%; } 50% { --ZeeZee-s1: 80%; } }
+@keyframes ZeeZee-size2 { 0%,100% { --ZeeZee-s2: 45%; } 50% { --ZeeZee-s2: 85%; } }
+@keyframes ZeeZee-size3 { 0%,100% { --ZeeZee-s3: 45%; } 50% { --ZeeZee-s3: 78%; } }
+@keyframes ZeeZee-size4 { 0%,100% { --ZeeZee-s4: 45%; } 50% { --ZeeZee-s4: 82%; } }
+@keyframes ZeeZee-size5 { 0%,100% { --ZeeZee-s5: 50%; } 50% { --ZeeZee-s5: 85%; } }
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01";
+}
+.font-mono-data {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Scroll-reveal: elements enter with a heavy fade-up + blur resolve. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Scrubbing word reveal: native scroll-driven animation (zero JS, GPU
+   composited). Scoped to @supports so unsupported browsers keep words
+   fully visible; disabled under reduced motion. */
+@keyframes scrub-in {
+  from {
+    opacity: 0.65;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.scrub-word {
+  opacity: 1;
+}
+@supports (animation-timeline: view()) {
+  .scrub-word {
+    animation: scrub-in linear both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 35%;
+  }
+}
+
+/* Scroll-driven parallax planes (scroll-craft): the background video sinks
+   slower than the content rises, and the dashboard preview drifts against
+   them. Native animation-timeline (zero JS, GPU-composited transforms only);
+   @supports-scoped so unsupported browsers get no offset; disabled under
+   reduced motion. */
+@keyframes hero-plane {
+  from { transform: translateY(0); }
+  to { transform: translateY(12%); }
+}
+.parallax-backdrop {
+  transform: translateY(0);
+}
+@supports (animation-timeline: view()) {
+  .parallax-backdrop {
+    animation: hero-plane linear both;
+    animation-timeline: view();
+    animation-range: cover 0% exit 100%;
+  }
+}
+
+@keyframes preview-drift {
+  from { transform: translateY(48px); }
+  to { transform: translateY(-32px); }
+}
+@supports (animation-timeline: view()) {
+  .parallax-float {
+    animation: preview-drift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% exit 100%;
+  }
+}
+
+/* Landing surface treatments (frosted glass, dashboard shadow). */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 24px 70px -30px rgba(20, 26, 23, 0.25);
+}
+
+/* Hero entrance (fade up). */
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-rise {
+  animation: fade-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade-rise-delay {
+  animation: fade-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.animate-fade-rise-delay-2 {
+  animation: fade-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Nested-arrow hover physics for primary CTAs (button-in-button). */
+.group-cta .cta-arrow {
+  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.group-cta:hover .cta-arrow {
+  transform: translate(3px, -1px) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ZeeZee-animated-gradient {
+    animation: none;
+  }
+  .hero-motion {
+    display: none;
+  }
+  .parallax-backdrop,
+  .parallax-float {
+    animation: none;
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .scrub-word {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .group-cta .cta-arrow {
+    transition: none;
+  }
+  .animate-fade-rise,
+  .animate-fade-rise-delay,
+  .animate-fade-rise-delay-2 {
+    animation: none;
+  }
+}
