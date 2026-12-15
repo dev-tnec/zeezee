@@ -13,6 +13,7 @@ export type Plan = {
   qrAccounts: number;
   popular?: boolean;
   features: string[];
+  paddlePriceId: string;
 };
 
 export const PLANS: Plan[] = [
@@ -31,6 +32,7 @@ export const PLANS: Plan[] = [
       "Chatbot",
       "Cloud API",
     ],
+    paddlePriceId: "pri_01m9wb0grmyc9387hvsen9y14e",
   },
   {
     id: "platinum",
@@ -52,6 +54,7 @@ export const PLANS: Plan[] = [
       "QR API",
       "WhatsApp Warmer",
     ],
+    paddlePriceId: "pri_01m9wargpw65516hp5hyvnektc",
   },
   {
     id: "pro",
@@ -72,6 +75,7 @@ export const PLANS: Plan[] = [
       "QR API",
       "WhatsApp Warmer",
     ],
+    paddlePriceId: "pri_01m9wb0grk5ddy73ja5j30azsr",
   },
 ];
 

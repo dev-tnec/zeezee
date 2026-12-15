@@ -4,7 +4,7 @@
 import { Check } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
 import { PLANS } from "@/lib/plans";
-import { SUPPORT_EMAIL } from "@/lib/brand";
+import { openPaddleCheckout } from "@/lib/paddle";
 
 const GUARANTEES = [
   "End-to-end encrypted sessions",
@@ -58,17 +58,18 @@ export function Pricing() {
                 <span className="ml-1 text-sm text-slate-500">{plan.period}</span>
               </p>
 
-              <a
-                href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`ZeeZee ${plan.name} plan`)}`}
+              <button
+                type="button"
+                onClick={() => openPaddleCheckout(plan.paddlePriceId)}
                 className={cn(
-                  "mt-6 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition-colors",
+                  "mt-6 inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition-colors",
                   plan.popular
                     ? "bg-green-700 text-white hover:bg-green-800"
                     : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 )}
               >
                 {plan.price === 0 ? "Start free trial" : `Choose ${plan.name}`}
-              </a>
+              </button>
 
               <ul className="mt-7 space-y-2.5 border-t border-slate-100 pt-6">
                 {plan.features.map((f) => (
