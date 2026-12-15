@@ -566,7 +566,11 @@ function Footer() {
         </div>
         <div className="flex justify-between border-t border-[#f0f0f0] pt-[25px] pb-[10px] text-[0.85rem] text-[#6b7280] max-[480px]:flex-col max-[480px]:gap-[15px] max-[480px]:items-center">
           <p>All rights reserved. &copy; {new Date().getFullYear()} {BRAND_NAME}.</p>
-          <p>{BRAND_POSITIONING}</p>
+          <p className="flex gap-5">
+            <Link href="/terms" className="transition-colors duration-200 hover:text-neutral-900">Terms of Service</Link>
+            <Link href="/privacy" className="transition-colors duration-200 hover:text-neutral-900">Privacy Policy</Link>
+            <Link href="/refunds" className="transition-colors duration-200 hover:text-neutral-900">Refund Policy</Link>
+          </p>
         </div>
       </div>
     </footer>
